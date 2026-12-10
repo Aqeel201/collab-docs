@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
+import { SharePanel } from "@/components/SharePanel";
 import { getTipTapExtensions } from "@/lib/tiptap-extensions";
 
 const AUTOSAVE_DEBOUNCE_MS = 800;
@@ -43,6 +44,7 @@ export function DocumentEditor({ initialDocument }: DocumentEditorProps) {
   const [title, setTitle] = useState(initialDocument.title);
   const [status, setStatus] = useState<SaveStatus>("saved");
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const [, setSelectionTick] = useState(0);
 
   const latestTitleRef = useRef(initialDocument.title);
@@ -171,34 +173,58 @@ export function DocumentEditor({ initialDocument }: DocumentEditorProps) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/"
             className="text-sm font-medium text-slate-600 hover:text-slate-900"
           >
             &larr; Dashboard
           </Link>
-          {!initialDocument.isOwner && (
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600">
-              Shared by {initialDocument.owner.name}
+          {initialDocument.isOwner ? (
+            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+              Owner
+            </span>
+          ) : (
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
+              Shared with you by {initialDocument.owner.name}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-medium">
-          {status === "saving" && (
-            <span className="text-amber-600">Saving...</span>
-          )}
-          {status === "saved" && (
-            <span className="text-emerald-600">Saved</span>
-          )}
-          {status === "error" && (
-            <span className="text-red-600">
-              Error{saveError ? `: ${saveError}` : ""}
-            </span>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-xs font-medium">
+            {status === "saving" && (
+              <span className="text-amber-600">Saving...</span>
+            )}
+            {status === "saved" && (
+              <span className="text-emerald-600">Saved</span>
+            )}
+            {status === "error" && (
+              <span className="text-red-600">
+                Error{saveError ? `: ${saveError}` : ""}
+              </span>
+            )}
+          </div>
+
+          {initialDocument.isOwner && (
+            <button
+              type="button"
+              aria-expanded={isShareOpen}
+              onClick={() => setIsShareOpen((open) => !open)}
+              className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs hover:bg-slate-50"
+            >
+              Share
+            </button>
           )}
         </div>
       </div>
+
+      {initialDocument.isOwner && isShareOpen && (
+        <SharePanel
+          documentId={initialDocument.id}
+          onClose={() => setIsShareOpen(false)}
+        />
+      )}
 
       <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
         <div className="border-b border-slate-200 px-4 py-3">

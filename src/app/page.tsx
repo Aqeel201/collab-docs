@@ -61,9 +61,14 @@ export default async function HomePage() {
                   href={`/docs/${doc.id}`}
                   className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-slate-50"
                 >
-                  <span className="truncate font-medium text-slate-900">
-                    {doc.title}
-                  </span>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="truncate font-medium text-slate-900">
+                      {doc.title}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+                      Owner
+                    </span>
+                  </div>
                   <span className="shrink-0 text-xs text-slate-500">
                     Updated {formatUpdatedAt(doc.updatedAt)}
                   </span>
@@ -90,12 +95,17 @@ export default async function HomePage() {
                   href={`/docs/${doc.id}`}
                   className="flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-slate-50"
                 >
-                  <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-900">
-                      {doc.title}
-                    </p>
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="truncate font-medium text-slate-900">
+                        {doc.title}
+                      </p>
+                      <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-inset ring-slate-200">
+                        Shared with you by {doc.owner.name}
+                      </span>
+                    </div>
                     <p className="text-xs text-slate-500">
-                      Owner: {doc.owner.name} ({doc.owner.email})
+                      Owner email: {doc.owner.email}
                     </p>
                   </div>
                   <span className="shrink-0 text-xs text-slate-500">

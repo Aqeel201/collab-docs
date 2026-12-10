@@ -3,7 +3,7 @@
 A lightweight collaborative document editor: create, edit, format, import, and share documents with clear Owned vs Shared access.
 
 **Live demo:** https://collab-docs-mu-six.vercel.app
-**Walkthrough video:** (link added at submission)
+**Walkthrough video:** https://www.loom.com/share/9132e44017c14373a81eaf39d17e55b0
 
 ## Demo users (mock auth)
 No passwords. Use the user switcher in the header.
